@@ -4,7 +4,7 @@ import Silk from './react-bits/silk'
 export function SiteBackground() {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
-      <Silk speed={9.2} scale={0.6} noiseIntensity={0.2} rotation={6.14} color="#5a6aae" />
+      <Silk speed={12.5} scale={1} noiseIntensity={0.4} rotation={0.1} color="#4a5896" />
     </div>
   )
 }
