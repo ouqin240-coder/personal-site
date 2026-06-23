@@ -1,0 +1,207 @@
+@import 'tailwindcss';
+
+/* ============================================================
+   语义令牌（来自 DESIGN.md）。仅暗色模式；底色为深靛蓝。
+   ============================================================ */
+:root {
+  --bg: #1a1d3c;
+  --elevated: #23264c;
+  --ink: #f2ecdd;
+  --muted: rgba(242, 236, 221, 0.58);
+  --line: rgba(242, 236, 221, 0.14);
+  --accent: #46e5d8;
+  --accent-2: #ff3d81;
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-line: rgba(255, 255, 255, 0.12);
+  --overlay: rgba(26, 29, 60, 0.62);
+
+  /* 间距系统（DESIGN.md §3） */
+  --gutter: clamp(20px, 4.5vw, 72px);
+  --section-pad: clamp(52px, 7vh, 96px);
+  --maxw: 1320px;
+}
+
+/* ============================================================
+   Tailwind 主题映射：暴露语义色/字体/圆角为工具类
+   （bg-bg / text-ink / border-line / text-accent / rounded-card …）
+   ============================================================ */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-elevated: var(--elevated);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-glass: var(--glass);
+  --color-glass-line: var(--glass-line);
+  --color-overlay: var(--overlay);
+
+  --font-display: var(--font-sora), system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, monospace;
+
+  --radius-card: 14px;
+  --radius-sm: 10px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    /* 截图中的细点阵纹理 */
+    background-image: radial-gradient(rgba(242, 236, 221, 0.04) 1px, transparent 1px);
+    background-size: 4px 4px;
+    color: var(--ink);
+    font-family: var(--font-display);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+/* 通用工具：mono 大写标签 */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* 一次性入场：淡入上移（reduced-motion 下被全局关闭） */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility rise {
+  animation: rise 0.8s var(--ease-out) both;
+}
+
+/* 滚动入场：进入视口时淡入上移（由 Reveal 组件加 is-visible 触发，只触发一次） */
+.reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.5s var(--ease-out),
+    transform 0.5s var(--ease-out);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* reduced-motion 下不做位移，直接显示 */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ===== 高表现动效 ===== */
+
+/* 标题自上而下揭幕（clip 揭示 + 轻微上移） */
+@keyframes unmask {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+@utility unmask {
+  animation: unmask 0.9s var(--ease-out) both;
+}
+
+/* 背景光晕缓慢呼吸 */
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.06);
+  }
+}
+@utility breathe {
+  animation: breathe 9s ease-in-out infinite;
+}
+
+/* 按钮光泽扫过：hover 时一束高光斜扫 */
+@utility sheen {
+  position: relative;
+  overflow: hidden;
+}
+.sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    color-mix(in srgb, var(--ink) 22%, transparent) 48%,
+    transparent 66%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--ease-out);
+  pointer-events: none;
+}
+.sheen:hover::after {
+  transform: translateX(120%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unmask,
+  .breathe {
+    animation: none;
+  }
+  .sheen::after {
+    display: none;
+  }
+}
