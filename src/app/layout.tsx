@@ -4,6 +4,7 @@ import { site } from '@/lib/site'
 import { NavBar } from '@/components/nav-bar'
 import { Footer } from '@/components/footer'
 import { SiteBackground } from '@/components/site-background'
+import { DifyChatbot } from '@/components/dify-chatbot'
 import './globals.css'
 
 const sora = Sora({
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <NavBar />
         <main className="pt-16">{children}</main>
         <Footer />
+        <DifyChatbot />
       </body>
     </html>
   )

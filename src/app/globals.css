@@ -205,3 +205,15 @@
     display: none;
   }
 }
+
+/* ============================================================
+   Dify Chatbot 样式覆盖
+   ============================================================ */
+#dify-chatbot-bubble-button {
+  background-color: #46e5d8 !important;
+}
+
+#dify-chatbot-bubble-window {
+  width: 24rem !important;
+  height: 40rem !important;
+}
