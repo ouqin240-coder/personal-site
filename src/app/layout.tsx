@@ -54,11 +54,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <NavBar />
         <main className="pt-16">{children}</main>
         <Footer />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.difyChatbotConfig={token:'SRfNs5g8znfCAerE',inputs:{},systemVariables:{},userVariables:{}}`,
-          }}
-        />
+        <Script
+          id="dify-chatbot-config"
+          strategy="beforeInteractive"
+        >{`window.difyChatbotConfig={token:'SRfNs5g8znfCAerE',inputs:{},systemVariables:{},userVariables:{}}`}</Script>
         <Script
           src="https://udify.app/embed.min.js"
           id="SRfNs5g8znfCAerE"
