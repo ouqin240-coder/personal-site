@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
+import Script from 'next/script'
 import { Sora, Space_Mono } from 'next/font/google'
 import { site } from '@/lib/site'
 import { NavBar } from '@/components/nav-bar'
 import { Footer } from '@/components/footer'
 import { SiteBackground } from '@/components/site-background'
-import { DifyChatbot } from '@/components/dify-chatbot'
 import './globals.css'
 
 const sora = Sora({
@@ -54,7 +54,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <NavBar />
         <main className="pt-16">{children}</main>
         <Footer />
-        <DifyChatbot />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.difyChatbotConfig={token:'SRfNs5g8znfCAerE',inputs:{},systemVariables:{},userVariables:{}}`,
+          }}
+        />
+        <Script
+          src="https://udify.app/embed.min.js"
+          id="SRfNs5g8znfCAerE"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   )
